@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mouseFill" x1="64" y1="48" x2="192" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6d5a"/>
+      <stop offset="1" stop-color="#ff2d20"/>
+    </linearGradient>
+    <linearGradient id="frameStroke" x1="24" y1="24" x2="232" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7e70"/>
+      <stop offset="1" stop-color="#9d1515"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="228" height="228" rx="52" fill="#101114"/>
+  <rect x="14" y="14" width="228" height="228" rx="52" fill="none" stroke="url(#frameStroke)" stroke-width="10"/>
+  <circle cx="128" cy="84" r="70" fill="#4d0d0d" opacity="0.28"/>
+  <path
+    d="M128 42C88 42 60 73 60 121V148C60 197 89 230 128 230C167 230 196 197 196 148V121C196 73 168 42 128 42Z"
+    fill="url(#mouseFill)"
+  />
+  <path
+    d="M128 42C88 42 60 73 60 121V148C60 197 89 230 128 230C167 230 196 197 196 148V121C196 73 168 42 128 42Z"
+    fill="none"
+    stroke="#ffd0c9"
+    stroke-opacity="0.14"
+    stroke-width="4"
+  />
+  <path d="M128 42V121" fill="none" stroke="#fff5f2" stroke-linecap="round" stroke-width="9"/>
+  <rect x="118" y="76" width="20" height="34" rx="10" fill="#fff5f2"/>
+  <path d="M116 134L168 164L116 194Z" fill="#fff5f2"/>
+</svg>

@@ -1,0 +1,72 @@
+{
+  "provenance": "All names, procedures, identifiers, and facts in this corpus were invented for this demo. Not operational guidance.",
+  "documents": [
+    {
+      "id": "specimen-guide",
+      "title": "Synthetic specimen intake guide",
+      "sections": [
+        { "heading": "Label checks", "text": "At specimen intake, a technician checks that the container label matches the accompanying manifest. When a label is unreadable, place the specimen in the amber review tray and ask the intake coordinator for a replacement label. Do not infer an identifier from a neighboring container." },
+        { "heading": "Intake records", "text": "The intake register stores a synthetic specimen identifier, arrival slot, and label-check result. The intake coordinator reviews the register at the end of each arrival slot. The training register is reset after every demonstration." }
+      ]
+    },
+    {
+      "id": "instrument-guide",
+      "title": "Synthetic instrument calibration guide",
+      "sections": [
+        { "heading": "Calibration failure", "text": "If the calibration check fails, pause instrument reservations and attach a calibration review tag. The instrument steward repeats the reference check before releasing the instrument. Successful calibration is recorded in the calibration register." },
+        { "heading": "Booking", "text": "An instrument reservation specifies a station, an experiment alias, and a time slot. Cancel an unused reservation before the slot begins. The instrument steward resolves overlapping reservations." }
+      ]
+    },
+    {
+      "id": "archive-guide",
+      "title": "Synthetic experiment archive guide",
+      "sections": [
+        { "heading": "Archive retention", "text": "Training experiment bundles remain in the demonstration archive for fourteen days. After fourteen days, the archive curator removes the bundle. A bundle contains a synthetic experiment alias, a checksum, and a methods summary." },
+        { "heading": "Checksum mismatch", "text": "If an archive checksum differs from the manifest checksum, quarantine the bundle and request a fresh export from the experiment owner. Never replace the stored checksum to conceal a mismatch. The archive curator records the resolution." }
+      ]
+    },
+    {
+      "id": "review-guide",
+      "title": "Synthetic methods review guide",
+      "sections": [
+        { "heading": "Methods review", "text": "Before publishing a training methods note, a methods reviewer checks that the note names the calibration protocol and the simulated measurement units. Missing units require a revision by the experiment owner. The reviewer approves the note only after the revision is complete." }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "specimen-intake",
+      "title": "Synthetic specimen intake workflow",
+      "start": "arrival",
+      "nodes": [
+        { "id": "arrival", "role": "Technician", "text": "Receive the specimen and manifest." },
+        { "id": "label", "role": "Technician", "text": "Check whether the container label is readable.", "decision": true },
+        { "id": "register", "role": "Technician", "text": "Record the specimen in the intake register." },
+        { "id": "review", "role": "Intake coordinator", "text": "Place the specimen in the amber review tray and request a replacement label." },
+        { "id": "store", "role": "Technician", "text": "Move the registered specimen to the demonstration storage rack." }
+      ],
+      "edges": [
+        { "from": "arrival", "to": "label", "label": "next" },
+        { "from": "label", "to": "register", "label": "readable" },
+        { "from": "label", "to": "review", "label": "unreadable" },
+        { "from": "register", "to": "store", "label": "next" }
+      ]
+    },
+    {
+      "id": "archive-release",
+      "title": "Synthetic archive release workflow",
+      "start": "export",
+      "nodes": [
+        { "id": "export", "role": "Experiment owner", "text": "Export a training experiment bundle with a manifest checksum." },
+        { "id": "verify", "role": "Archive curator", "text": "Compare the archive checksum with the manifest checksum.", "decision": true },
+        { "id": "release", "role": "Archive curator", "text": "Release the verified bundle to the demonstration archive." },
+        { "id": "quarantine", "role": "Archive curator", "text": "Quarantine the bundle and request a fresh export because the checksum differs." }
+      ],
+      "edges": [
+        { "from": "export", "to": "verify", "label": "next" },
+        { "from": "verify", "to": "release", "label": "match" },
+        { "from": "verify", "to": "quarantine", "label": "mismatch" }
+      ]
+    }
+  ]
+}
